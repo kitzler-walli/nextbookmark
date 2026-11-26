@@ -16,6 +16,7 @@ class ShareViewController: UIViewController {
         super.viewDidLoad()
         CredentialsStore.clearStaleKeychainAfterReinstallIfNeeded()
         CredentialsStore.migrateFromUserDefaultsIfNeeded()
+        CredentialsStore.migrateKeychainAccessibility()
 
         view.backgroundColor = .systemGroupedBackground
 
@@ -28,6 +29,11 @@ class ShareViewController: UIViewController {
     }
         
     override func viewWillAppear(_: Bool) {
+        guard DemoMode.isActive || CredentialsStore.isLoggedIn else {
+            fail(title: NSLocalizedString("Not Signed In", comment: "Share extension alert title when the app has no account yet"),
+                 message: NSLocalizedString("Sign in to your Nextcloud in the nextBookmark app first, or try the demo there.", comment: "Share extension message when neither logged in nor in demo mode"))
+            return
+        }
         let item = extensionContext?.inputItems.first as? NSExtensionItem
         ShareURLExtractor.extractURL(from: item) { shareURL in
             DispatchQueue.main.async {
@@ -69,8 +75,9 @@ class ShareViewController: UIViewController {
         host.didMove(toParent: self)
     }
 
-    private func fail(message: String) {
-        let alert = UIAlertController(title: NSLocalizedString("Couldn't Save Bookmark", comment: "Share extension alert title when saving a bookmark fails"), message: message, preferredStyle: .alert)
+    private func fail(title: String = NSLocalizedString("Couldn't Save Bookmark", comment: "Share extension alert title when saving a bookmark fails"),
+                      message: String) {
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: "Share extension alert dismiss button"), style: .default) { _ in
             self.extensionContext?.cancelRequest(withError: NSError(
                 domain: "at.kw.nextbookmark.ShareExtension",
@@ -130,5 +137,14 @@ struct ShareBookmarkForm: View {
             },
             onFinish: onFinish
         )
+        .safeAreaInset(edge: .top) {
+            if DemoMode.isActive {
+                Text("Demo mode: saved to the sample bookmarks on this device only.")
+                    .font(.footnote)
+                    .frame(maxWidth: .infinity)
+                    .padding(8)
+                    .background(Color.orange.opacity(0.25))
+            }
+        }
     }
 }

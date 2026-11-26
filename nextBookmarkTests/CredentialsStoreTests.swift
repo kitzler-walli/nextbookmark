@@ -13,6 +13,7 @@
 //
 
 import XCTest
+import Security
 @testable import nextBookmark
 
 final class KeychainStoreTests: XCTestCase {
@@ -42,5 +43,41 @@ final class KeychainStoreTests: XCTestCase {
         KeychainStore.set("first", forKey: key)
         KeychainStore.set("second", forKey: key)
         XCTAssertEqual(KeychainStore.string(forKey: key), "second")
+    }
+
+    private func accessibility(of key: String) -> String? {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: "de.altepizza.nextBookmark.credentials",
+            kSecAttrAccount as String: key,
+            kSecReturnAttributes as String: true,
+            kSecMatchLimit as String: kSecMatchLimitOne
+        ]
+        var result: AnyObject?
+        guard SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess else { return nil }
+        return (result as? [String: Any])?[kSecAttrAccessible as String] as? String
+    }
+
+    func testNewItemsAreDeviceOnly() {
+        KeychainStore.set("hello", forKey: key)
+        XCTAssertEqual(accessibility(of: key), kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly as String)
+    }
+
+    func testMigrationMovesOldItemsToDeviceOnly() {
+        // An item as written by 1.x: AfterFirstUnlock (can move to a new device via backup).
+        let item: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: "de.altepizza.nextBookmark.credentials",
+            kSecAttrAccount as String: key,
+            kSecValueData as String: Data("legacy".utf8),
+            kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock
+        ]
+        SecItemAdd(item as CFDictionary, nil)
+        XCTAssertEqual(accessibility(of: key), kSecAttrAccessibleAfterFirstUnlock as String)
+
+        KeychainStore.migrateAccessibility(keys: [key])
+
+        XCTAssertEqual(accessibility(of: key), kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly as String)
+        XCTAssertEqual(KeychainStore.string(forKey: key), "legacy")
     }
 }

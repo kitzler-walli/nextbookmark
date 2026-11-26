@@ -10,7 +10,7 @@ Summary: nextBookmark collects no personal data. I receive no data from you. The
 What is stored on your device
 
 - The address of your Nextcloud server, in the app's settings (shared with the app's Share Extension).
-- Your Nextcloud login name and app password, in the iOS Keychain (this device only).
+- Your Nextcloud login name and app password, in the iOS Keychain, on this device only (not synced via iCloud, not restorable onto another device from a backup).
 - In demo mode: the fictional sample bookmarks and any changes you make to them. Leaving the demo deletes them.
 
 Network

@@ -75,18 +75,19 @@ open nextBookmark.xcworkspace
 ### Dependencies (Podfile)
 - **Alamofire**: HTTP networking
 - **SwiftyJSON**: JSON parsing
-- **SwiftUIRefresh**: Pull-to-refresh functionality
-- **NotificationBannerSwift**: In-app notifications
+- Pull-to-refresh uses SwiftUI's built-in `.refreshable` (no extra pod)
 
 ### Targets
-- `nextBookmark`: Main iOS app (iOS 13.3+)
+- `nextBookmark`: Main iOS app (iOS 17+)
 - `ShareExtension`: Share extension for Safari integration
 - `nextBookmarkTests`: Unit tests
 - `nextBookmarkUITests`: UI automation tests
 
 ## Development Notes
 
-- Uses Core Data for local persistence
+- No Core Data; settings in the shared App Group UserDefaults, credentials in the Keychain (`KeychainStore`, device-only)
+- Demo mode (`middleware/DemoBackend.swift`) for App Review: offline sample bookmarks; must stay in the app because every update is reviewed
+- Debug logging only via `debugLog(...)` (no output in Release builds)
 - Shared UserDefaults between main app and Share Extension via App Groups
 - SwiftUI for main interface, UIKit for Share Extension
 - Nextcloud Bookmarks API v2 integration

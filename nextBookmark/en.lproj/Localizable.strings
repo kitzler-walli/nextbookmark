@@ -33,12 +33,9 @@
 "<Pull down to load your bookmarks>" = "<Pull down to load your bookmarks>";
 
 /* ThanksView */
-"Feedback, Issues, Features, Code?..." = "Feedback, Issues, Features, Code?...";
-"Visit me!" = "Visit me!";
 "Privacy Policy" = "Privacy Policy";
 "Also thanks to..." = "Also thanks to...";
 "An open-source iOS client for Nextcloud Bookmarks." = "An open-source iOS client for Nextcloud Bookmarks.";
-"Originally created by Kai, the original maintainer." = "Originally created by Kai, the original maintainer.";
 "Original Project" = "Original Project";
 
 /* BookmarkEditView */

@@ -223,7 +223,7 @@ struct SettingsView: View {
     }
 
     func hello_world() {
-        print("DEBUG: Testing connection to Nextcloud...")
+        debugLog("DEBUG: Testing connection to Nextcloud...")
 
         let headers: HTTPHeaders = [
             .authorization(username: self.username, password: self.password),
@@ -236,7 +236,7 @@ struct SettingsView: View {
                 DispatchQueue.main.async {
                     switch response.result {
                     case .success( _):
-                        print("DEBUG: Connection test successful")
+                        debugLog("DEBUG: Connection test successful")
 
                         CredentialsStore.save(server: self.server, loginName: self.username, appPassword: self.password)
                         DemoMode.stop()
@@ -253,7 +253,7 @@ struct SettingsView: View {
                         NotificationCenter.default.post(name: Notification.Name("SettingsUpdated"), object: nil)
 
                     case .failure(let error):
-                        print("ERROR: Connection test failed: \(error)")
+                        debugLog("ERROR: Connection test failed: \(error)")
 
                         self.alertTitle = NSLocalizedString("❌ Connection Failed", comment: "Alert title when the manual Nextcloud settings test fails")
                         self.alertMessage = NSLocalizedString("Cannot connect to Nextcloud Bookmarks.\n\nPlease check:\n• Server URL is correct\n• Username and password are valid\n• Network connection is available", comment: "Alert message when the manual Nextcloud settings test fails")

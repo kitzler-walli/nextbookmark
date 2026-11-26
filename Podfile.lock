@@ -1,40 +1,20 @@
 PODS:
-  - Alamofire (5.1.0)
-  - Introspect (0.1.0)
-  - MarqueeLabel (4.0.2)
-  - NotificationBannerSwift (3.0.2):
-    - MarqueeLabel (~> 4.0.0)
-    - SnapKit (~> 5.0.0)
-  - SnapKit (5.0.1)
-  - SwiftUIRefresh (0.0.3):
-    - Introspect (~> 0.1.0)
+  - Alamofire (5.12.2)
   - SwiftyJSON (5.0.0)
 
 DEPENDENCIES:
-  - Alamofire
-  - NotificationBannerSwift
-  - SwiftUIRefresh
+  - Alamofire (~> 5.10)
   - SwiftyJSON
 
 SPEC REPOS:
   trunk:
     - Alamofire
-    - Introspect
-    - MarqueeLabel
-    - NotificationBannerSwift
-    - SnapKit
-    - SwiftUIRefresh
     - SwiftyJSON
 
 SPEC CHECKSUMS:
-  Alamofire: 9d5c5f602928e512395b30950c5984eca840093c
-  Introspect: ad32f2b7b9e7ac2c008b9dfec3d5325fbd3660fa
-  MarqueeLabel: f762aa681ae201f66c1d511858b171f75d83013a
-  NotificationBannerSwift: 713e20f21b6105f4a36a00e5d9fa414a930d3d8e
-  SnapKit: 97b92857e3df3a0c71833cce143274bf6ef8e5eb
-  SwiftUIRefresh: ca6ae2718d25aad5dd68bbf5d2ae36ef6ade98bf
+  Alamofire: c5f37d8f438dc1d7fd3ff767f2f80fd01ca381d7
   SwiftyJSON: 36413e04c44ee145039d332b4f4e2d3e8d6c4db7
 
-PODFILE CHECKSUM: d04b16751932a62aaedc4d13ac81b1b12fa4ebf2
+PODFILE CHECKSUM: efb4e267aeada013244a3d43463884f87cf1593f
 
 COCOAPODS: 1.17.0

@@ -10,6 +10,8 @@ A simple iOS client for the [Bookmark](https://github.com/nextcloud/bookmarks) a
   * Tap on a bookmark to open it in Safari
   * Swipe left to delete bookmarks
   * Navigate through bookmark folders
+  * Add and edit bookmarks (title, address, tags, folder), also from the Share menu ("Save Bookmark")
+  * Demo mode with fictional sample bookmarks, no server needed
 
 ## Building the App
 
@@ -22,7 +24,7 @@ A simple iOS client for the [Bookmark](https://github.com/nextcloud/bookmarks) a
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/[your-username]/nextbookmark.git
+   git clone https://github.com/kitzler-walli/nextbookmark.git
    cd nextbookmark
    ```
 
@@ -85,17 +87,17 @@ xcodebuild -workspace nextBookmark.xcworkspace \
 After installation, configure the app:
 1. Launch the app
 2. Go to Settings
-3. Enter your Nextcloud server URL
-4. Enter your username and password
-5. The app will verify the connection and start syncing your bookmarks
+3. Enter your Nextcloud server URL (HTTPS)
+4. Log in on your Nextcloud's own login page (Login Flow v2, works with two-factor authentication), or enter a username and app password
+5. The app will verify the connection and load your bookmarks
+
+Or tap "Try Demo" to explore the app with fictional sample bookmarks; demo mode makes no network connections.
 
 ## Acknowledgements
 
 [Alamofire](https://github.com/Alamofire/Alamofire)
 [Nextcloud](https://nextcloud.com/)
 [Nextcloud Bookmarks](https://github.com/nextcloud/bookmarks)
-[NotificationBanner](https://github.com/Daltron/NotificationBanner)
-[SwiftUI-Refresh](https://github.com/siteline/SwiftUIRefresh)
 [SwiftyJSON](https://github.com/SwiftyJSON/SwiftyJSON)
 
 
@@ -103,4 +105,22 @@ After installation, configure the app:
 This project is mostly a hobby to get familiar with Swift, SwfitUI and iOS development.
 
 ## License
-GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007
+GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007 (see [LICENSE](LICENSE)).
+
+nextBookmark was originally created by Kai in 2020. This version has been modified
+and extended by Stephan Kitzler-Walli (2025–2026): new login (Nextcloud Login Flow v2,
+credentials in the Keychain), adding and editing bookmarks, a Share-menu form with
+folder, title and tags, a demo mode, German localization and many fixes. The full
+change history is in this repository's git log (GPL-3.0 §5a).
+
+Third-party code and its licenses: see `nextBookmark/ThirdPartyNotices.txt`
+(Alamofire and SwiftyJSON, MIT; parts of the Share-menu link extraction are derived
+from the wallabag iOS app, MIT).
+
+## App Store distribution
+The original author, Kai, has given permission to distribute this app through Apple's
+App Store, which applies its own terms of use, under the name "nextBookmark" with the
+original icon. This is an additional permission under section 7 of the GPL-3.0 for the
+App Store distribution of this project. Everything else stays under the GPL-3.0, and
+the complete corresponding source code of every App Store release is published in this
+repository (tagged per version).

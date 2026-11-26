@@ -10,6 +10,14 @@ import Foundation
 import Alamofire
 import SwiftyJSON
 
+/// Diagnostics for Debug builds only. Release builds must not log server
+/// addresses, folder names or server responses.
+@inline(__always) func debugLog(_ items: Any...) {
+    #if DEBUG
+    print(items.map { "\($0)" }.joined(separator: " "))
+    #endif
+}
+
 struct CallNextcloud
 {
     let sharedUserDefaults = UserDefaults(suiteName: SharedUserDefaults.suiteName)
@@ -38,7 +46,7 @@ struct CallNextcloud
                 for (_, mark) in swiftyJsonVar["data"] {
                     // Safe parsing of bookmark data
                     guard let bookmarkId = mark["id"].int ?? Int(mark["id"].stringValue) else {
-                        print("Error: Could not parse bookmark ID from: \(mark["id"])")
+                        debugLog("Error: Could not parse bookmark ID from: \(mark["id"])")
                         continue
                     }
                     
@@ -51,7 +59,7 @@ struct CallNextcloud
                     bookmarks.append(newBookmark)
                 }
             case .failure(let error):
-                print(error)
+                debugLog(error)
             }
             completion(bookmarks)
         }
@@ -61,18 +69,18 @@ struct CallNextcloud
         var bookmarks: [Bookmark] = []
         let urlString = urlFromSettings + "/index.php/apps/bookmarks/public/rest/v2/bookmark?page=-1&folder="+String(folder.id)
         
-        print("DEBUG: Fetching bookmarks for folder \(folder.id) (\(folder.title))")
-        print("DEBUG: Request URL: \(urlString)")
+        debugLog("DEBUG: Fetching bookmarks for folder \(folder.id) (\(folder.title))")
+        debugLog("DEBUG: Request URL: \(urlString)")
         
         let response = AF.request(urlString, headers: headers).responseJSON { response in
             switch response.result {
             case .success(let value):
-                print("DEBUG: Successfully received response for folder \(folder.id)")
+                debugLog("DEBUG: Successfully received response for folder \(folder.id)")
                 let swiftyJsonVar = JSON(value)
                 
                 // Check if response has data field
                 guard swiftyJsonVar["data"].exists() else {
-                    print("ERROR: No 'data' field in response: \(swiftyJsonVar)")
+                    debugLog("ERROR: No 'data' field in response: \(swiftyJsonVar)")
                     completion(nil)
                     return
                 }
@@ -81,7 +89,7 @@ struct CallNextcloud
                 for (_, mark) in swiftyJsonVar["data"] {
                     // Safe parsing of bookmark data
                     guard let bookmarkId = mark["id"].int ?? Int(mark["id"].stringValue) else {
-                        print("Error: Could not parse bookmark ID from: \(mark["id"])")
+                        debugLog("Error: Could not parse bookmark ID from: \(mark["id"])")
                         continue
                     }
                     
@@ -93,11 +101,11 @@ struct CallNextcloud
                     let newBookmark = Bookmark(id: bookmarkId, title: title, url: url, tags: tags, folder_ids: folderIds)
                     bookmarks.append(newBookmark)
                 }
-                print("DEBUG: Parsed \(bookmarks.count) bookmarks for folder \(folder.id)")
+                debugLog("DEBUG: Parsed \(bookmarks.count) bookmarks for folder \(folder.id)")
                 
             case .failure(let error):
-                print("ERROR: Network request failed for folder \(folder.id): \(error)")
-                print("ERROR: Request URL was: \(urlString)")
+                debugLog("ERROR: Network request failed for folder \(folder.id): \(error)")
+                debugLog("ERROR: Request URL was: \(urlString)")
                 completion(nil)
                 return
             }
@@ -111,7 +119,7 @@ struct CallNextcloud
             case .success(let value):
                 print (value)
             case .failure(let error):
-                print(error)
+                debugLog(error)
             }
         }
     }
@@ -134,18 +142,17 @@ struct CallNextcloud
             switch response.result {
             case .success(let value):
                 swiftyJsonVar = JSON(value)["data"]
-                print(swiftyJsonVar["data"])
+                debugLog(swiftyJsonVar["data"])
             case .failure(let error):
-                print(error)
+                debugLog(error)
             }
             completionHandler(swiftyJsonVar)
         }
-        debugPrint(response)
+        debugLog(response)
     }
     
     func makeFolders(json: JSON) -> [Folder] {
-        debugPrint("iTERATE")
-        debugPrint(json)
+        debugLog(json)
         var folders = [Folder]()
         for (_, folderJSON) in json {
             if (folderJSON["id"].exists()){

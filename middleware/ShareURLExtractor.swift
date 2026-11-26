@@ -7,6 +7,10 @@
 //  targets, like CallNextcloud.swift) so it can be exercised from
 //  nextBookmarkTests, which only links against the nextBookmark target.
 //
+//  The NSItemProvider helpers below are derived from the wallabag iOS app
+//  (https://github.com/wallabag/ios-app, MIT License, Copyright (c) Nicolas
+//  Lœuillet and the wallabag contributors); see ThirdPartyNotices.txt.
+//
 
 import Foundation
 

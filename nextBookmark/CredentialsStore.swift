@@ -57,6 +57,12 @@ enum CredentialsStore {
         defaults?.set(true, forKey: Keys.hasLaunchedSinceInstall)
     }
 
+    /// Moves credentials stored by earlier versions to the device-only
+    /// Keychain class (no restore onto another device from a backup).
+    static func migrateKeychainAccessibility() {
+        KeychainStore.migrateAccessibility(keys: [Keys.loginName, Keys.appPassword])
+    }
+
     /// One-time move of any pre-existing username/password from UserDefaults
     /// (where earlier versions of this app stored them) into the Keychain.
     /// Safe to call on every launch; only does anything the first time.

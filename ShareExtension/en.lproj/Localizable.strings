@@ -15,3 +15,10 @@
 "Could not save changes." = "Could not save changes.";
 "Could not create bookmark." = "Could not create bookmark.";
 "Open URL" = "Open URL";
+
+/* Share extension: not signed in */
+"Not Signed In" = "Not Signed In";
+"Sign in to your Nextcloud in the nextBookmark app first, or try the demo there." = "Sign in to your Nextcloud in the nextBookmark app first, or try the demo there.";
+
+/* Share extension: demo hint */
+"Demo mode: saved to the sample bookmarks on this device only." = "Demo mode: saved to the sample bookmarks on this device only.";

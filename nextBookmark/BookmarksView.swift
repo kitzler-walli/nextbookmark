@@ -13,6 +13,7 @@ struct BookmarksView: View {
     @State private var searchText: String = ""
     @State private var editingBookmark: Bookmark?
     @State private var isAddingBookmark = false
+    @Environment(\.scenePhase) private var scenePhase
 
     init(store: BookmarksStore = BookmarksStore()) {
         _store = StateObject(wrappedValue: store)
@@ -153,6 +154,12 @@ struct BookmarksView: View {
                 store.handleOnAppear(client: BookmarksClientFactory.make())
             }
             .onReceive(NotificationCenter.default.publisher(for: Notification.Name("SettingsUpdated"))) { _ in
+                store.performFullRefresh(client: BookmarksClientFactory.make())
+            }
+            .onChange(of: scenePhase) { _, phase in
+                // Back from Safari's Share menu (or anywhere else): pick up bookmarks
+                // the Share Extension saved meanwhile.
+                guard phase == .active, store.hasLoadedInitially else { return }
                 store.performFullRefresh(client: BookmarksClientFactory.make())
             }
     }

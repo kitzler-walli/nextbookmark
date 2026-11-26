@@ -33,12 +33,9 @@
 "<Pull down to load your bookmarks>" = "<Zum Laden deiner Lesezeichen nach unten ziehen>";
 
 /* ThanksView */
-"Feedback, Issues, Features, Code?..." = "Feedback, Probleme, Funktionswünsche, Code?…";
-"Visit me!" = "Besuch mich!";
 "Privacy Policy" = "Datenschutzerklärung";
 "Also thanks to..." = "Danke auch an…";
 "An open-source iOS client for Nextcloud Bookmarks." = "Ein quelloffener iOS-Client für Nextcloud Bookmarks.";
-"Originally created by Kai, the original maintainer." = "Ursprünglich erstellt von Kai, dem ursprünglichen Maintainer.";
 "Original Project" = "Ursprüngliches Projekt";
 
 /* BookmarkEditView */

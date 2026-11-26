@@ -52,12 +52,12 @@ struct ThanksView: View {
                         .font(.footnote)
                         .multilineTextAlignment(.center)
                     Button(action: {
-                        openURL("https://app4that.at/en/apps/nextbookmark/source.html")
+                        openURL(Self.sitePage("source.html"))
                     }) {
                         Text("Source Code", comment: "Link label to the app's source code page")
                     }
                     Button(action: {
-                        openURL("https://app4that.at/en/apps/nextbookmark/privacy.html")
+                        openURL(Self.sitePage("privacy.html"))
                     }) {
                         Text("Privacy Policy")
                     }
@@ -95,18 +95,6 @@ struct ThanksView: View {
                     }
 
                     Button(action: {
-                        openURL("https://github.com/Daltron/NotificationBanner")
-                    }) {
-                        Text("NotificationBanner")
-                    }
-
-                    Button(action: {
-                        openURL("https://github.com/siteline/SwiftUIRefresh")
-                    }) {
-                        Text("SwiftUI-Refresh")
-                    }
-
-                    Button(action: {
                         openURL("https://github.com/SwiftyJSON/SwiftyJSON")
                     }) {
                         Text("SwiftyJSON")
@@ -126,6 +114,12 @@ struct ThanksView: View {
         return "\(short) (\(build))"
     }
 
+    /// The app's page on app4that.at in German or English, matching the device language.
+    static func sitePage(_ page: String) -> String {
+        let lang = Locale.preferredLanguages.first?.hasPrefix("de") == true ? "de" : "en"
+        return "https://app4that.at/\(lang)/apps/nextbookmark/\(page)"
+    }
+
     private func openURL(_ string: String) {
         guard let url = URL(string: string) else { return }
         UIApplication.shared.open(url)
@@ -136,10 +130,16 @@ struct ThanksView: View {
 
 /// The bundled third-party license texts (ThirdPartyNotices.txt).
 struct LicensesView: View {
+    /// Third-party notices followed by the app's own license (GPL-3.0).
     private var text: String {
-        guard let url = Bundle.main.url(forResource: "ThirdPartyNotices", withExtension: "txt"),
-              let text = try? String(contentsOf: url, encoding: .utf8) else { return "" }
-        return text
+        func bundled(_ name: String, _ ext: String?) -> String {
+            guard let url = Bundle.main.url(forResource: name, withExtension: ext),
+                  let text = try? String(contentsOf: url, encoding: .utf8) else { return "" }
+            return text
+        }
+        return bundled("ThirdPartyNotices", "txt")
+            + "\n\n## nextBookmark – GNU General Public License v3.0\n\n"
+            + bundled("LICENSE", nil)
     }
 
     var body: some View {

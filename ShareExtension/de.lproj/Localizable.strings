@@ -15,3 +15,10 @@
 "Could not save changes." = "Änderungen konnten nicht gespeichert werden.";
 "Could not create bookmark." = "Lesezeichen konnte nicht erstellt werden.";
 "Open URL" = "URL öffnen";
+
+/* Share extension: not signed in */
+"Not Signed In" = "Nicht angemeldet";
+"Sign in to your Nextcloud in the nextBookmark app first, or try the demo there." = "Melde dich zuerst in der App nextBookmark bei deiner Nextcloud an oder probiere dort die Demo aus.";
+
+/* Share extension: demo hint */
+"Demo mode: saved to the sample bookmarks on this device only." = "Demo-Modus: wird nur in den Beispiel-Lesezeichen auf diesem Gerät gespeichert.";

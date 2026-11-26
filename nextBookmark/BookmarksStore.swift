@@ -250,7 +250,7 @@ final class BookmarksStore: ObservableObject {
     private func startUpCheck() {
         let validConnection = sharedUserDefaults?.bool(forKey: SharedUserDefaults.Keys.valid) ?? false
         if !validConnection {
-            print("WARNING: Missing Nextcloud credentials. Please enter valid credentials in Settings.")
+            debugLog("WARNING: Missing Nextcloud credentials. Please enter valid credentials in Settings.")
         }
     }
 }
