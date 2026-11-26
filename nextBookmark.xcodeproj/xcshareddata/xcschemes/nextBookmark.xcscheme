@@ -38,6 +38,16 @@
                ReferencedContainer = "container:nextBookmark.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "98CB33582319A8A000DA4763"
+               BuildableName = "nextBookmarkUITests.xctest"
+               BlueprintName = "nextBookmarkUITests"
+               ReferencedContainer = "container:nextBookmark.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

@@ -41,5 +41,7 @@
 		<key>NSExtensionPrincipalClass</key>
 		<string>ShareViewController</string>
 	</dict>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Connect to a Nextcloud server on your local network.</string>
 </dict>
 </plist>

@@ -1,4 +1,4 @@
-# [nextBookmark](https://apps.apple.com/de/app/nextbookmark/id1500340092)
+# nextBookmark
 
 A simple iOS client for the [Bookmark](https://github.com/nextcloud/bookmarks) app in Nextcloud
 

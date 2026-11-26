@@ -55,3 +55,21 @@
 "Could not create bookmark." = "Lesezeichen konnte nicht erstellt werden.";
 
 "Open URL" = "URL öffnen";
+
+/* Demo mode */
+"Demo Mode" = "Demo-Modus";
+"You're looking at fictional sample bookmarks stored only on this device. Nothing is sent to a server." = "Du siehst erfundene Beispiel-Lesezeichen, die nur auf diesem Gerät gespeichert sind. Es wird nichts an einen Server gesendet.";
+"Leave Demo" = "Demo beenden";
+"Try Demo" = "Demo ausprobieren";
+"Explore the app with fictional sample bookmarks, no Nextcloud account needed." = "Probiere die App mit erfundenen Beispiel-Lesezeichen aus – ganz ohne Nextcloud-Konto.";
+"Demo mode: fictional sample bookmarks" = "Demo-Modus: erfundene Beispiel-Lesezeichen";
+"Connect your Nextcloud in Settings, or try the app with sample bookmarks." = "Verbinde deine Nextcloud in den Einstellungen oder probiere die App mit Beispiel-Lesezeichen aus.";
+"Set Up Nextcloud" = "Nextcloud einrichten";
+
+/* About */
+"Version %@" = "Version %@";
+"Originally created by Kai (2020). Extended and published by Stephan Kitzler-Walli." = "Ursprünglich von Kai entwickelt (2020). Erweitert und veröffentlicht von Stephan Kitzler-Walli.";
+"nextBookmark is free software under the GNU General Public License v3.0. Its source code is available. It is distributed on the App Store with the permission of the original author." = "nextBookmark ist freie Software unter der GNU General Public License v3.0. Der Quellcode ist verfügbar. Die Verbreitung über den App Store erfolgt mit Zustimmung des ursprünglichen Autors.";
+"Source Code" = "Quellcode";
+"Licenses and Notices" = "Lizenzen und Hinweise";
+"Unofficial client. Nextcloud is a trademark of Nextcloud GmbH." = "Inoffizieller Client. Nextcloud ist eine Marke der Nextcloud GmbH.";

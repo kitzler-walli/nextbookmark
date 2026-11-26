@@ -55,6 +55,20 @@ struct BookmarksView: View {
     var body: some View {
         NavigationView{
             VStack{
+                if DemoMode.isActive {
+                    Text("Demo mode: fictional sample bookmarks")
+                        .font(.footnote)
+                        .foregroundColor(.white)
+                        .padding(.vertical, 4)
+                        .frame(maxWidth: .infinity)
+                        .background(Color.orange)
+                        .accessibilityIdentifier("demoBanner")
+                } else if !CredentialsStore.isLoggedIn {
+                    SetupPrompt(onTryDemo: {
+                        DemoMode.start()
+                        store.performFullRefresh(client: BookmarksClientFactory.make())
+                    })
+                }
                 SearchBar(text: $searchText, placeholder: NSLocalizedString("Filter bookmarks", comment: "Placeholder for the bookmark search field"))
                 OpenFolderRow(folder: store.currentRoot)
 
@@ -63,13 +77,13 @@ struct BookmarksView: View {
                     if searchText.isEmpty {
                         if store.currentRoot.id > -1 {
                             BackFolderRow().onTapGesture {
-                                store.openParentFolder(client: CallNextcloud())
+                                store.openParentFolder(client: BookmarksClientFactory.make())
                             }
                         }
 
                         ForEach(store.subfolders) { folder in
                             FolderRow(folder: folder).onTapGesture {
-                                store.openFolder(folder, client: CallNextcloud())
+                                store.openFolder(folder, client: BookmarksClientFactory.make())
                             }
                         }
                     }
@@ -93,7 +107,7 @@ struct BookmarksView: View {
                         let displayedBooks = store.filteredBookmarks(searchText: searchText)
                         for index in indexSet {
                             if index < displayedBooks.count {
-                                store.delete(displayedBooks[index], client: CallNextcloud())
+                                store.delete(displayedBooks[index], client: BookmarksClientFactory.make())
                             }
                         }
                     })
@@ -101,7 +115,7 @@ struct BookmarksView: View {
                 }
                 .refreshable {
                     await withCheckedContinuation { continuation in
-                        store.performFullRefresh(client: CallNextcloud()) {
+                        store.performFullRefresh(client: BookmarksClientFactory.make()) {
                             continuation.resume()
                         }
                     }
@@ -124,23 +138,50 @@ struct BookmarksView: View {
             }
             .sheet(item: $editingBookmark) { book in
                 BookmarkEditView(bookmark: book, folders: store.folders, defaultFolderId: store.currentRoot.id) { draft, completion in
-                    store.updateBookmark(id: book.id, url: draft.url, title: draft.title, tags: draft.tags, folders: draft.folderIds, client: CallNextcloud(), completion: completion)
+                    store.updateBookmark(id: book.id, url: draft.url, title: draft.title, tags: draft.tags, folders: draft.folderIds, client: BookmarksClientFactory.make(), completion: completion)
                 }
             }
             .sheet(isPresented: $isAddingBookmark) {
                 BookmarkEditView(bookmark: nil, folders: store.folders, defaultFolderId: store.currentRoot.id) { draft, completion in
-                    store.createBookmark(url: draft.url, title: draft.title, tags: draft.tags, folders: draft.folderIds, client: CallNextcloud(), completion: completion)
+                    store.createBookmark(url: draft.url, title: draft.title, tags: draft.tags, folders: draft.folderIds, client: BookmarksClientFactory.make(), completion: completion)
                 }
             }
         }.navigationViewStyle(StackNavigationViewStyle())
             .onAppear() {
                 // Only do a full reload on first launch; returning from Settings shouldn't
                 // re-fetch everything when nothing changed (see SettingsUpdated below).
-                store.handleOnAppear(client: CallNextcloud())
+                store.handleOnAppear(client: BookmarksClientFactory.make())
             }
             .onReceive(NotificationCenter.default.publisher(for: Notification.Name("SettingsUpdated"))) { _ in
-                store.performFullRefresh(client: CallNextcloud())
+                store.performFullRefresh(client: BookmarksClientFactory.make())
             }
+    }
+}
+
+/// Shown while neither logged in nor in demo mode: how to get started.
+struct SetupPrompt: View {
+    let onTryDemo: () -> Void
+
+    var body: some View {
+        VStack(spacing: 10) {
+            Text("Connect your Nextcloud in Settings, or try the app with sample bookmarks.")
+                .font(.footnote)
+                .multilineTextAlignment(.center)
+            HStack {
+                NavigationLink(destination: SettingsView()) {
+                    Text("Set Up Nextcloud")
+                }
+                .buttonStyle(.borderedProminent)
+                Button(action: onTryDemo) {
+                    Text("Try Demo")
+                }
+                .buttonStyle(.bordered)
+                .accessibilityIdentifier("tryDemoPromptButton")
+            }
+        }
+        .padding()
+        .frame(maxWidth: .infinity)
+        .background(Color(.secondarySystemBackground))
     }
 }
 

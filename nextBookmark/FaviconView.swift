@@ -42,6 +42,8 @@ struct FaviconView: View {
 
     private func load() {
         guard image == nil else { return }
+        // The demo's bookmarks are fictional; there is no server to ask.
+        guard !DemoMode.isActive else { return }
         if let cached = FaviconCache.shared.image(for: bookmarkId) {
             image = cached
             return

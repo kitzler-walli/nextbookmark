@@ -33,23 +33,12 @@ struct ThanksView: View {
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
 
-                VStack(spacing: 8) {
-                    Text("Feedback, Issues, Features, Code?...")
-                    Button(action: {
-                        openURL("https://github.com/kitzler-walli/nextbookmark")
-                    }) {
-                        Text("Visit me!")
-                    }
-                }
-
-                Button(action: {
-                    openURL("https://github.com/kitzler-walli/nextbookmark/blob/master/privacy_policy.md")
-                }) {
-                    Text("Privacy Policy")
-                }
+                Text("Version \(Self.version)")
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
 
                 VStack(spacing: 8) {
-                    Text("Originally created by Kai, the original maintainer.", comment: "About screen credit for the app's original author")
+                    Text("Originally created by Kai (2020). Extended and published by Stephan Kitzler-Walli.", comment: "About screen credit for the app's original author and current maintainer")
                         .multilineTextAlignment(.center)
                     Button(action: {
                         openURL("https://gitlab.com/altepizza/nextbookmark")
@@ -57,7 +46,31 @@ struct ThanksView: View {
                         Text("Original Project", comment: "Link label to the original maintainer's project")
                     }
                 }
+
+                VStack(spacing: 8) {
+                    Text("nextBookmark is free software under the GNU General Public License v3.0. Its source code is available. It is distributed on the App Store with the permission of the original author.", comment: "About screen license and distribution note")
+                        .font(.footnote)
+                        .multilineTextAlignment(.center)
+                    Button(action: {
+                        openURL("https://app4that.at/en/apps/nextbookmark/source.html")
+                    }) {
+                        Text("Source Code", comment: "Link label to the app's source code page")
+                    }
+                    Button(action: {
+                        openURL("https://app4that.at/en/apps/nextbookmark/privacy.html")
+                    }) {
+                        Text("Privacy Policy")
+                    }
+                    NavigationLink(destination: LicensesView()) {
+                        Text("Licenses and Notices", comment: "Link label to the third-party license texts")
+                    }
+                }
                 .padding(.top)
+
+                Text("Unofficial client. Nextcloud is a trademark of Nextcloud GmbH.", comment: "About screen trademark notice")
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
+                    .multilineTextAlignment(.center)
 
                 Spacer()
 
@@ -106,6 +119,13 @@ struct ThanksView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
+    static var version: String {
+        let info = Bundle.main.infoDictionary
+        let short = info?["CFBundleShortVersionString"] as? String ?? "?"
+        let build = info?["CFBundleVersion"] as? String ?? "?"
+        return "\(short) (\(build))"
+    }
+
     private func openURL(_ string: String) {
         guard let url = URL(string: string) else { return }
         UIApplication.shared.open(url)
@@ -113,6 +133,27 @@ struct ThanksView: View {
 }
 
 
+
+/// The bundled third-party license texts (ThirdPartyNotices.txt).
+struct LicensesView: View {
+    private var text: String {
+        guard let url = Bundle.main.url(forResource: "ThirdPartyNotices", withExtension: "txt"),
+              let text = try? String(contentsOf: url, encoding: .utf8) else { return "" }
+        return text
+    }
+
+    var body: some View {
+        ScrollView {
+            Text(text)
+                .font(.system(.footnote, design: .monospaced))
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding()
+                .textSelection(.enabled)
+        }
+        .navigationTitle(Text("Licenses and Notices", comment: "Title of the third-party license screen"))
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
 
 struct ThanksView_Previews: PreviewProvider {
     static var previews: some View {

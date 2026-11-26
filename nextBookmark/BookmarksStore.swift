@@ -46,6 +46,43 @@ extension CallNextcloud: NextcloudBookmarksClient {
     }
 }
 
+/// Demo mode's offline client (see DemoBackend). Answers synchronously, like
+/// the test mocks, and never touches the network or the Keychain.
+struct DemoBookmarksClient: NextcloudBookmarksClient {
+    var backend = DemoBackend()
+
+    func fetchFolderHierarchy(completion: @escaping ([Folder]?) -> Void) {
+        completion(backend.folders())
+    }
+
+    func fetchAllBookmarks(completion: @escaping ([Bookmark]?) -> Void) {
+        completion(backend.allBookmarks())
+    }
+
+    func fetchBookmarks(forFolder folder: Folder, completion: @escaping ([Bookmark]?) -> Void) {
+        completion(backend.bookmarks(inFolder: folder.id))
+    }
+
+    func deleteBookmark(id: Int) {
+        backend.delete(id: id)
+    }
+
+    func createBookmark(url: String, title: String, tags: [String], folders: [Int], completion: @escaping (Bookmark?, Error?) -> Void) {
+        completion(backend.create(url: url, title: title, tags: tags, folders: folders), nil)
+    }
+
+    func updateBookmark(id: Int, url: String, title: String, tags: [String], folders: [Int], completion: @escaping (Bookmark?, Error?) -> Void) {
+        completion(backend.update(id: id, url: url, title: title, tags: tags, folders: folders), nil)
+    }
+}
+
+/// The client the views use: the demo while demo mode is on, else the server.
+enum BookmarksClientFactory {
+    static func make() -> NextcloudBookmarksClient {
+        DemoMode.isActive ? DemoBookmarksClient() : CallNextcloud()
+    }
+}
+
 final class BookmarksStore: ObservableObject {
     static let rootFolder = Folder(id: -1, title: "/", parent_folder_id: -1, books: [])
 

@@ -88,6 +88,11 @@ final class ShareFolderLoader: ObservableObject {
     @Published var isLoading = true
 
     init() {
+        if DemoMode.isActive {
+            folders = DemoBackend().folders()
+            isLoading = false
+            return
+        }
         let client = CallNextcloud()
         client.requestFolderHierarchy { [weak self] json in
             self?.folders = json.map { client.makeFolders(json: $0) } ?? []
@@ -113,6 +118,12 @@ struct ShareBookmarkForm: View {
             isLoadingFolders: loader.isLoading,
             allowsOpeningURL: false,
             onSave: { draft, completion in
+                if DemoMode.isActive {
+                    // Demo mode: file it into the demo's sample bookmarks, offline.
+                    DemoBackend().create(url: draft.url, title: draft.title, tags: draft.tags, folders: draft.folderIds)
+                    completion(true)
+                    return
+                }
                 CallNextcloud().createBookmark(url: draft.url, title: draft.title, tags: draft.tags, folders: draft.folderIds) { bookmark, error in
                     completion(error == nil && bookmark != nil)
                 }

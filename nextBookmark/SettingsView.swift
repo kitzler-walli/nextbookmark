@@ -28,6 +28,7 @@ struct SettingsView: View {
     @State private var isLoggedIn = CredentialsStore.isLoggedIn
     @State private var loggedInAs = CredentialsStore.loginName
     @State private var showManualLogin = false
+    @State private var isDemo = DemoMode.isActive
 
     var body: some View {
         ScrollView {
@@ -42,6 +43,25 @@ struct SettingsView: View {
                             .disableAutocorrection(true)
                             .disabled(isLoggedIn)
                             .foregroundColor(isLoggedIn ? .secondary : .primary)
+                    }
+
+                    if isDemo {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("Demo Mode")
+                                .font(.headline)
+                            Text("You're looking at fictional sample bookmarks stored only on this device. Nothing is sent to a server.")
+                                .font(.footnote)
+                                .foregroundColor(.secondary)
+                            Button(action: leaveDemo) {
+                                Text("Leave Demo")
+                                    .foregroundColor(.white)
+                                    .padding()
+                                    .frame(maxWidth: .infinity)
+                                    .background(Color.orange)
+                                    .cornerRadius(10)
+                            }
+                            .accessibilityIdentifier("leaveDemoButton")
+                        }
                     }
 
                     if isLoggedIn {
@@ -67,6 +87,20 @@ struct SettingsView: View {
                                 .frame(maxWidth: .infinity)
                                 .background(Color.blue)
                                 .cornerRadius(10)
+                        }
+
+                        if !isDemo {
+                            Button(action: startDemo) {
+                                Text("Try Demo")
+                                    .padding()
+                                    .frame(maxWidth: .infinity)
+                                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.blue, lineWidth: 1))
+                            }
+                            .accessibilityIdentifier("tryDemoButton")
+                            Text("Explore the app with fictional sample bookmarks, no Nextcloud account needed.")
+                                .font(.footnote)
+                                .foregroundColor(.secondary)
+                                .multilineTextAlignment(.center)
                         }
                     }
 
@@ -141,6 +175,8 @@ struct SettingsView: View {
         .onChange(of: loginCoordinator.state) { _, newState in
             switch newState {
             case .success(let loginName):
+                DemoMode.stop()
+                isDemo = false
                 isLoggedIn = true
                 loggedInAs = loginName
                 alertTitle = NSLocalizedString("✅ Success", comment: "Alert title after successfully connecting to Nextcloud")
@@ -159,6 +195,19 @@ struct SettingsView: View {
                 break
             }
         }
+    }
+
+    func startDemo() {
+        DemoMode.start()
+        isDemo = true
+        NotificationCenter.default.post(name: Notification.Name("SettingsUpdated"), object: nil)
+        dismiss()
+    }
+
+    func leaveDemo() {
+        DemoMode.stop()
+        isDemo = false
+        NotificationCenter.default.post(name: Notification.Name("SettingsUpdated"), object: nil)
     }
 
     func logOut() {
@@ -190,6 +239,8 @@ struct SettingsView: View {
                         print("DEBUG: Connection test successful")
 
                         CredentialsStore.save(server: self.server, loginName: self.username, appPassword: self.password)
+                        DemoMode.stop()
+                        self.isDemo = false
                         self.isLoggedIn = true
                         self.loggedInAs = self.username
                         self.password = ""
